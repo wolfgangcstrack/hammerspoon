@@ -836,7 +836,7 @@ return function(wm)
               local got = win:frame()
               local off = math.abs(got.x - want.x) > 2 or math.abs(got.y - want.y) > 2
                 or math.abs(got.w - want.w) > 2 or math.abs(got.h - want.h) > 2
-              log("size %s window %d: want %d,%d %dx%d, got %d,%d %dx%d%s", e.name, e.id,
+              log("size %s window %d: want %.0f,%.0f %.0fx%.0f, got %.0f,%.0f %.0fx%.0f%s", e.name, e.id,
                 want.x, want.y, want.w, want.h, got.x, got.y, got.w, got.h, off and "  <- off" or "")
             end
           end
