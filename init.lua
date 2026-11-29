@@ -296,8 +296,24 @@ wm.bind(ca, "space", wm.grow(0.05))
 wm.bind(ca, "e", wm.grow(0.05))
 wm.bind(ca, "s", wm.grow(-0.05))
 
--- Window hints: a letter over every window, press it to focus that window
-wm.hotkey({ "cmd" }, "escape", function() hs.hints.windowHints() end)
+-- Window hints: a letter over every window, press it to focus that window.
+-- They close by themselves after hintsTimeout seconds. hs.hints keeps its
+-- key-capturing modal private, so grab it when the module first builds it,
+-- or the letter keys would stay swallowed after the hints vanish.
+local hintsTimeout = 5
+local setupHintsModal = hs.hints.setupModal
+function hs.hints.setupModal()
+  wm.hintsModal = setupHintsModal()
+  return wm.hintsModal
+end
+wm.hotkey({ "cmd" }, "escape", function()
+  hs.hints.windowHints()
+  if wm.hintsTimer then wm.hintsTimer:stop() end
+  wm.hintsTimer = hs.timer.doAfter(hintsTimeout, function()
+    hs.hints.closeHints()
+    if wm.hintsModal then wm.hintsModal:exit() end
+  end)
+end)
 
 ---------------------------------------------------------------------------
 -- Desktop maps
